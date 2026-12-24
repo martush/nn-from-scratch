@@ -9,21 +9,15 @@ from micrograd.nn import MLP
 # Data - from sklearn
 from sklearn.datasets import make_moons, make_blobs
 
-X, y = make_moons(n_samples=100, noise=0.1)
+# Fixed seeds so the printed training run below is reproducible
+random.seed(1337)
+X, y = make_moons(n_samples=100, noise=0.1, random_state=1)
 
 y = y*2 - 1 # make y be -1 or 1
 
 # visualize in 2D
 plt.figure(figsize=(5,5))
 plt.scatter(X[:,0], X[:,1], c=y, s=20, cmap='jet')
-
-# Generate dataset
-data = make_moons(200)
-
-# initialize a model 
-model = MLP(2, [16, 16, 1]) # 2-layer neural network
-print(model)
-print("number of parameters", len(model.parameters()))
 
 X_list = X.tolist()
 Y_list = y.tolist()
@@ -66,7 +60,7 @@ for step in range(steps):
     accuracy = correct / len(Y_list)
 
     # Print stats every 20 steps
-    if step % 20 == 0:
+    if step % 20 == 0 or step == steps - 1:
         print(f"step {step:3d} | loss {loss.data:.4f} | acc {accuracy:.2f}")
 
 # ! Note initial run of this was wrong - it produces loss of 400 each step and accuracy of 0.5 consistently
@@ -74,16 +68,13 @@ for step in range(steps):
 # This was fixed by adding an option to the neuron to not add an activation function and changing loss f to mean loss
 
 
-# step   0 | loss 1.2299 | acc 0.55
-# step  20 | loss 0.2351 | acc 0.95
-# step  40 | loss 0.1356 | acc 0.97
-# step  60 | loss 0.0973 | acc 0.98
-# step  80 | loss 0.0771 | acc 0.99
-# step 100 | loss 0.0639 | acc 0.99
-# step 120 | loss 0.0543 | acc 0.99
-# step 140 | loss 0.0470 | acc 0.99
-# step 160 | loss 0.0412 | acc 1.00
-# step 180 | loss 0.0365 | acc 1.00
+# Output with the seeds above (acc is training accuracy on the same 100 points):
+# step   0 | loss 1.8107 | acc 0.69
+# step  20 | loss 0.2269 | acc 0.92
+# step  40 | loss 0.1589 | acc 0.97
+# step  60 | loss 0.1291 | acc 0.97
+# step  80 | loss 0.1116 | acc 0.98
+# step  99 | loss 0.1002 | acc 0.99
 
 
 # Visualisations
