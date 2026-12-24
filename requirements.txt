@@ -1,0 +1,9 @@
+# The engine and MLP (micrograd/engine.py, micrograd/nn.py) use only the standard library.
+# Examples and visualisation:
+numpy
+matplotlib
+scikit-learn
+graphviz  # Python bindings; rendering also needs the Graphviz system package (dot)
+# Optional, for the checks in micrograd/test_engine.py:
+# pytest
+# torch

@@ -16,11 +16,11 @@ ys = [1.0, 3.0, 5.0, 7.0, 9.0]
 
 # Function which generated ys is y = 2x + 1
 
-# Simple setup - 1 input, 1 hidden, 1 output
+# Simple setup - 1 input, 1 hidden layer of 8 tanh neurons, 1 linear output
 linear_nn = MLP(1, [8, 1])
 
 print(f"Number of parameters: {len(linear_nn.parameters())}")
-# 2
+# 25
 
 # Training
 for i in range(20):
@@ -46,11 +46,10 @@ for i in range(20):
 print(ys)
 # [1.0, 3.0, 5.0, 7.0, 9.0]
 print(ypred)
-# [Value(data=0.5863891707782235), Value(data=0.9685442810771404), Value(data=0.9980432669602419), Value(data=0.9998799663859647), Value(data=0.9999926430193615)]
 
-
-# Predictions suck - very far off from actual values and the loss function hits a limit when it reaches around 120 (even with 100 iterations, it moves just a little)
-# This is in part because of the activation function - tanh squashes predictions between -1 and +1 
+# Note: an earlier version also applied tanh to the output, which capped predictions at +/-1
+# and stalled the loss around 120. With a linear output layer the predictions roughly follow the line
+# after 20 steps (summed squared error roughly 1-3 over five runs; no fixed seed, so it varies).
 
 # # Test on new data
 # print("\n=== Predicting new values ===")
